@@ -223,6 +223,110 @@ body.lock{overflow:hidden}
 .detail-wrap{padding-top:28px;padding-bottom:60px}.detail-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.85fr);gap:clamp(24px,5vw,80px);align-items:start;margin:25px 0 45px}.detail-image{width:100%;aspect-ratio:1;object-fit:contain;background:#eee}.detail-copy h1{font-size:clamp(26px,4vw,42px);line-height:1.1;margin:15px 0}.detail-copy p{line-height:1.6}.detail-price{font-weight:900;font-size:32px;margin:20px 0 5px}.detail-sizes{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.detail-sizes button{border:1px solid #ddd;background:white;min-width:44px;height:44px}.detail-sizes button[aria-pressed=true]{background:#111;color:white;border-color:#111}.detail-add{display:block;width:100%;border:0;background:#111;color:white;padding:16px;font-weight:800;margin:16px 0}.detail-add:hover{background:var(--red)}.detail-note{font-size:12px;color:#666}.filter-toggle{display:none}.product .pname a:hover{text-decoration:underline}
 @media(max-width:760px){.home-products .product-grid,#relatedGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-products{padding:24px 0}.brand-row a{min-height:62px;font-size:14px}.detail-grid{grid-template-columns:1fr;gap:20px}.filter-toggle{display:inline-block;border:1px solid #ddd;background:#fff;padding:11px 15px;font-weight:800;margin:15px 0}.catalog .filter{display:none!important;position:static!important}.catalog.filters-open .filter{display:block!important}}
 @media(prefers-reduced-motion:reduce){#intro{display:none}}
+
+/* MÜD: apresentação editorial e navegação por coleções */
+#homeView{background:#fafafa}
+#homeView .hero{min-height:clamp(430px,40vw,610px)}
+#homeView .hero-contents{min-height:clamp(430px,40vw,610px)}
+#homeView .hero-copy{margin-left:clamp(0px,3.5vw,55px);padding-bottom:18px}
+#homeView .hero .display{font-size:clamp(62px,7vw,111px);line-height:.9}
+#homeView .hero .lightbutton{border-radius:2px;padding:15px 22px;font-size:12px;text-transform:uppercase;letter-spacing:.07em}
+#homeView .hero .hero-description{font-size:16px;max-width:330px}
+#homeView .hero .scene-assembly{top:50%;transform:translateY(-50%);width:clamp(850px,79vw,1270px);height:auto;aspect-ratio:1.5}
+#homeView .hero .hero-dots{display:none}
+#heroCarousel{position:relative;background:#090909}
+#heroCarousel .campaign{min-height:clamp(430px,40vw,610px);position:relative;overflow:hidden;display:flex;align-items:center;background:#151011;color:white;isolation:isolate}
+.campaign-photo{position:absolute;right:0;top:0;width:70%;height:100%;object-fit:cover;object-position:center;z-index:-2}
+.campaign::before{position:absolute;inset:0;content:"";z-index:-1;background:linear-gradient(90deg,#080808 3%,#100709f5 27%,#19090ac9 43%,transparent 80%),linear-gradient(0deg,#0006,transparent 35%)}
+.campaign.sneakers::before{background:linear-gradient(90deg,#080808 3%,#161616ef 30%,#18181899 53%,transparent 80%)}
+.campaign-inner{width:100%;position:relative}
+.campaign-copy{margin-left:clamp(0px,3.5vw,55px);max-width:620px;padding:35px 0 60px}
+.campaign-copy .display{font-size:clamp(55px,7vw,105px);margin:17px 0}
+.campaign-copy p{max-width:320px;font-size:16px;line-height:1.5}
+.campaign-copy .lightbutton{border-radius:2px;text-transform:uppercase;letter-spacing:.06em;margin-top:8px}
+.hero-controls{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:12;display:flex;align-items:center;gap:8px;color:#fff}
+.hero-controls button{border:0;color:white;background:transparent;cursor:pointer;padding:8px;min-width:34px;height:34px;display:grid;place-items:center}
+.hero-controls .slide-dot{min-width:20px;padding:0;width:20px;height:32px}
+.slide-dot::after{content:"";width:6px;height:6px;border-radius:20px;background:#ffffff80;transition:width .2s,background .2s}
+.slide-dot[aria-current=true]{width:34px}
+.slide-dot[aria-current=true]::after{width:24px;background:#ef142a}
+.hero-controls .slide-pause{font-size:13px;border:1px solid #fff5;border-radius:50%;margin-left:8px}
+#homeView .category-section{padding:27px 0 32px;background:#090909;color:white}
+.category-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 17px}
+.category-head h2{font-size:14px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;margin:0}
+.category-arrows{display:flex;gap:7px}
+.category-arrows button{border:1px solid #505050;background:#171717;color:white;width:34px;height:34px;border-radius:50%;font-size:19px}
+.category-arrows button:hover{border-color:#ef142a}
+#homeView .category-grid{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:2px}
+#homeView .category-grid::-webkit-scrollbar{display:none}
+#homeView .category{flex:0 0 clamp(145px,16vw,210px);height:auto;aspect-ratio:1/1.06;border:1px solid #ffffff19;border-radius:10px;background:#222;scroll-snap-align:start;transition:transform .2s,border-color .2s}
+#homeView .category:hover{border-color:#ef142a}
+#homeView .category img{inset:0;width:100%;height:100%;object-position:center;object-fit:cover;filter:brightness(.84) saturate(.9);transition:transform .4s}
+#homeView .category:hover img{transform:scale(1.05)}
+#homeView .category::after{background:linear-gradient(0deg,#000e 0%,#0008 28%,transparent 65%)}
+#homeView .category-copy{position:absolute;inset:auto 0 0;width:100%;padding:12px 8px 13px;text-align:center;margin:0}
+#homeView .category strong{font-size:clamp(16px,1.6vw,22px);letter-spacing:-.035em;text-shadow:0 1px 4px #000}
+#homeView .category small{display:inline-flex;margin:8px auto 0;background:white;color:#111;border-radius:3px;padding:4px 16px;text-transform:uppercase;letter-spacing:.1em;font-size:9px;font-weight:900}
+#homeView .category strong br{display:none}
+.arara-editorial{background:#0c0b0c;color:#fff;padding:clamp(35px,5vw,76px) 0 45px;scroll-margin-top:90px;overflow:hidden}
+.arara-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:26px}
+.arara-heading .eyebrow{color:#c0b5b5;letter-spacing:.19em}
+.arara-heading h2{font-family:"Roboto Condensed","Arial Narrow",Arial,sans-serif;font-style:italic;font-weight:1000;text-transform:uppercase;font-size:clamp(43px,6vw,83px);line-height:.9;letter-spacing:-.06em;margin:12px 0}
+.arara-heading h2 em{font-style:inherit;color:#ef142a}
+.arara-heading p{margin:10px 0 0;color:#c3bfc0;font-size:14px;max-width:430px;line-height:1.5}
+.arara-link{color:white;border:1px solid #ffffff4d;border-radius:3px;padding:12px 16px;font-weight:800;font-size:12px;white-space:nowrap}
+.arara-link:hover{border-color:#ef142a}
+.arara-live{position:relative;overflow:hidden;border:1px solid #ffffff19;background:radial-gradient(ellipse at 50% 40%,#2b1014,#0d090a 68%);border-radius:14px;height:clamp(460px,64svh,650px)}
+.arara-live iframe{display:block;width:100%;height:100%;border:0;background:transparent}
+.arara-footer{color:#a8a0a1;display:flex;align-items:center;justify-content:space-between;font-size:11px;gap:10px;margin-top:13px}
+.arara-footer a{color:#fff;text-decoration:underline}
+#homeView .home-products{padding:38px 0 44px}
+#homeView .section-top h2{font-family:"Roboto Condensed","Arial Narrow",Arial,sans-serif;font-style:italic;font-size:clamp(24px,3vw,39px);letter-spacing:-.04em}
+#homeView .home-products .product-grid{gap:18px}
+#homeView .home-products .product .photo{height:auto;aspect-ratio:4/5;border-radius:5px}
+#homeView .home-products .ptext{padding:12px 0 0}
+#homeView .home-products .pname{font-size:14px;min-height:36px}
+#homeView .home-products .price{font-size:19px}
+#homeView .home-products .add{height:40px;border-radius:3px}
+#homeView .feature{height:clamp(225px,26vw,385px);margin:24px 0;border-radius:6px}
+#homeView .feature-content{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(22px,4vw,60px)}
+#homeView .feature-title{font-size:clamp(40px,5.3vw,78px)}
+#homeView .feature-copy{font-size:14px;max-width:250px}
+#homeView .feature .lightbutton{padding:12px 17px;border-radius:2px;margin-top:8px}
+#homeView .brand-row a{min-height:100px;border-radius:4px;letter-spacing:-.025em}
+#homeView .promo{height:clamp(140px,21vw,290px)}
+#homeView .benefits{margin:0 auto;padding:18px 0}
+@media(max-width:760px){
+#homeView .hero,#homeView .hero-contents,#heroCarousel .campaign{min-height:465px}
+#homeView .hero .scene-assembly{width:740px;right:-300px;top:45%;transform:translateY(-50%)}
+#homeView .hero .hero-copy{margin-left:0;align-self:flex-end;padding-bottom:57px}
+#homeView .hero .display{font-size:clamp(46px,12vw,70px)}
+#homeView .hero .hero-description,.campaign-copy p{font-size:13px;max-width:260px}
+#homeView .hero:before{background:linear-gradient(0deg,#0a0505 3%,#100509c9 31%,transparent 74%),linear-gradient(90deg,#0804056e,transparent 72%)}
+.campaign-photo{width:100%;height:100%;object-position:center 32%}
+.campaign::before,.campaign.sneakers::before{background:linear-gradient(0deg,#080808 0%,#080808bf 34%,#08080822 85%)}
+.campaign-inner{align-self:end}
+.campaign-copy{margin:0;padding:0 0 64px}
+.campaign-copy .display{font-size:clamp(47px,12vw,74px)}
+.hero-controls{bottom:10px}
+#homeView .category-section{padding:20px 0 24px}
+#homeView .category{flex-basis:145px}
+#homeView .category strong{font-size:17px}
+#homeView .category-grid{margin-right:-16px;padding-right:16px}
+.arara-editorial{padding:34px 0 25px}
+.arara-heading{display:block;margin-bottom:20px}
+.arara-link{display:inline-block;margin-top:15px}
+.arara-live{height:clamp(440px,72svh,620px);border-radius:8px}
+.arara-footer{align-items:flex-start}
+#homeView .home-products{padding:25px 0 29px}
+#homeView .home-products .product-grid{gap:13px}
+#homeView .home-products .pname{font-size:12px}
+#homeView .home-products .price{font-size:16px}
+#homeView .home-products .add{font-size:10px}
+#homeView .feature{height:245px}
+#homeView .benefits{padding:10px 0}
+}
+@media(prefers-reduced-motion:reduce){#homeView .category img,.slide-dot::after{transition:none}}
 </style>
 </head>
 <body class="lock"><div id="intro" aria-hidden="true"><div class="ig"><i class="glow"></i><div class="il"><svg class="mu" viewBox="0 0 120 62" aria-hidden="true"><path fill="#fff" fill-rule="evenodd" d="M84.17 25.00 L83.00 24.83 L80.92 25.25 L77.58 27.17 L76.75 28.17 L76.58 28.75 L76.33 45.75 L76.00 46.58 L75.42 47.08 L74.50 47.50 L73.17 47.75 L71.33 47.67 L69.50 46.92 L68.08 45.50 L67.33 43.92 L67.17 43.17 L67.50 25.75 L67.33 25.42 L66.50 25.08 L60.50 25.08 L59.92 25.42 L59.75 25.75 L59.42 44.00 L60.17 47.17 L61.25 49.08 L62.42 50.33 L64.50 51.75 L67.58 52.67 L70.00 52.75 L71.92 52.58 L75.42 51.50 L76.33 51.58 L77.92 52.50 L83.42 52.50 L84.00 52.08 L84.17 51.58 L84.08 49.75 L84.58 36.58 L84.58 25.50Z M79.50 14.67 L78.17 15.17 L77.08 16.17 L76.58 17.17 L76.50 18.00 L77.17 19.58 L77.92 20.33 L79.08 20.92 L80.50 21.00 L81.92 20.50 L82.83 19.67 L83.58 18.58 L83.75 17.33 L83.50 16.58 L82.25 15.25 L80.75 14.67Z M64.17 14.42 L62.33 15.17 L61.50 15.92 L60.92 17.00 L60.83 18.08 L61.25 19.33 L62.42 20.58 L63.92 21.17 L65.17 21.17 L66.50 20.67 L67.67 19.50 L68.08 18.50 L68.17 17.50 L67.83 16.33 L66.92 15.25 L65.50 14.50Z M113.33 8.42 L111.50 8.50 L109.58 9.33 L108.50 10.08 L107.25 11.33 L106.17 13.08 L105.67 15.25 L105.75 23.42 L105.50 24.17 L105.00 24.67 L104.42 24.83 L101.50 24.83 L99.00 25.17 L95.75 26.42 L93.33 28.00 L91.42 29.92 L89.17 33.17 L88.25 35.42 L87.67 39.17 L87.75 42.00 L88.25 44.83 L89.08 47.00 L90.33 49.00 L91.92 50.58 L93.92 51.83 L96.42 52.67 L98.08 52.83 L101.42 52.67 L104.00 51.75 L104.92 51.83 L106.33 52.58 L111.25 52.58 L111.67 52.42 L112.08 51.92 L112.92 29.25 L112.92 12.42 L113.17 10.83 L113.67 9.58 L113.67 8.75Z M104.42 29.50 L105.42 30.50 L105.17 45.83 L104.58 46.83 L102.83 47.92 L101.83 48.17 L99.25 48.00 L98.25 47.50 L96.92 46.33 L96.17 45.25 L95.75 44.17 L95.25 41.75 L95.25 39.00 L95.92 35.33 L97.08 32.75 L98.92 30.92 L100.92 29.83 L103.25 29.42Z M7.50 9.08 L5.50 13.00 L5.50 13.67 L6.25 14.00 L9.00 14.00 L10.67 13.08 L11.42 13.00 L11.75 13.42 L11.75 13.92 L10.17 17.58 L9.83 19.92 L9.50 49.58 L8.92 51.08 L6.25 53.67 L5.25 55.00 L5.08 56.17 L5.42 56.50 L8.67 56.58 L10.50 56.50 L11.50 56.25 L12.58 55.67 L13.33 55.00 L16.83 51.00 L17.00 50.25 L16.83 49.00 L17.00 27.17 L17.17 26.17 L17.42 25.83 L17.75 26.00 L18.75 28.58 L19.50 31.75 L22.33 39.17 L25.17 45.58 L27.08 49.42 L27.50 49.83 L28.25 50.08 L31.67 50.08 L34.50 49.92 L35.25 49.50 L35.75 48.83 L38.42 44.00 L41.67 37.25 L43.08 33.50 L44.67 30.17 L46.08 26.17 L46.67 25.42 L46.92 25.42 L47.33 26.00 L47.00 36.83 L47.00 51.58 L47.25 52.08 L47.75 52.33 L54.33 52.50 L54.83 52.17 L55.08 51.50 L55.25 15.83 L54.67 13.17 L52.83 9.17 L52.33 8.58 L51.00 8.25 L45.83 8.25 L45.08 8.75 L42.92 17.08 L40.00 25.83 L36.92 33.58 L34.25 39.25 L33.08 42.42 L32.42 43.00 L31.67 42.50 L31.08 41.33 L30.67 39.75 L30.00 38.42 L29.67 37.08 L27.08 30.50 L22.92 17.58 L22.67 16.08 L22.08 14.42 L21.00 9.58 L20.67 8.75 L20.08 8.33 L19.58 8.25 L8.58 8.33Z M107.17 5.83 L107.17 6.25 L107.58 6.42 L111.50 6.50 L112.25 6.17 L112.08 5.83 L111.00 5.83 L110.00 5.17 L109.67 4.42 L109.92 2.92 L109.50 2.92 L108.92 3.33 L108.25 4.75Z"/></svg><svg class="st" viewBox="0 0 76 16" aria-hidden="true"><path fill="#E31B23" fill-rule="evenodd" d="M65.33 2.58 L64.75 3.00 L64.42 4.25 L64.25 9.17 L64.42 11.00 L64.67 11.33 L65.42 11.67 L69.58 11.67 L70.17 11.08 L69.75 10.42 L69.33 10.25 L66.83 10.33 L66.00 9.67 L65.83 8.75 L66.08 8.08 L66.83 7.50 L68.67 7.58 L69.08 7.42 L69.33 7.00 L69.00 6.50 L68.58 6.33 L66.92 6.33 L66.50 6.17 L65.92 5.42 L65.92 4.83 L66.83 3.92 L69.42 3.92 L69.92 3.58 L70.00 3.00 L69.33 2.42Z M36.33 2.42 L34.58 3.00 L33.17 4.42 L32.50 5.75 L32.33 7.67 L33.00 9.58 L34.00 10.83 L35.25 11.58 L36.00 11.83 L37.25 11.92 L39.08 11.33 L40.33 10.33 L41.17 8.92 L41.42 7.83 L41.42 6.75 L41.00 5.17 L40.58 4.33 L39.67 3.25 L38.25 2.58Z M36.67 3.92 L37.75 4.00 L38.58 4.42 L39.42 5.42 L39.75 6.33 L39.75 7.58 L39.33 8.67 L38.25 9.92 L37.33 10.33 L36.42 10.33 L35.42 9.92 L34.67 9.08 L34.17 7.75 L34.17 6.58 L34.50 5.50 L35.50 4.33Z M49.67 2.58 L49.17 3.50 L49.25 7.83 L49.08 10.33 L49.33 11.17 L49.92 11.58 L50.58 11.50 L51.00 10.83 L51.17 8.92 L51.58 8.50 L52.08 8.50 L52.75 8.83 L53.75 9.75 L54.25 10.92 L54.75 11.42 L55.17 11.58 L55.67 11.50 L56.00 11.08 L55.92 10.42 L55.08 9.42 L54.67 8.58 L54.92 7.75 L55.67 6.83 L56.00 6.08 L56.00 4.67 L55.50 3.58 L54.67 2.83 L53.33 2.42 L50.25 2.33Z M51.92 4.00 L53.08 4.00 L53.58 4.25 L54.08 4.92 L54.00 6.00 L53.08 6.83 L51.83 6.83 L51.17 6.17 L51.17 4.67Z M19.25 2.42 L18.67 2.92 L18.75 3.58 L19.17 3.83 L20.42 4.00 L21.17 4.75 L21.08 10.33 L21.67 11.33 L22.42 11.42 L22.83 11.08 L23.00 10.67 L23.00 4.75 L23.75 4.00 L25.08 3.75 L25.33 3.50 L25.33 3.17 L25.00 2.75 L24.00 2.42Z M7.58 2.17 L6.42 2.50 L5.33 3.25 L4.83 4.17 L4.75 5.25 L5.00 5.83 L5.92 6.75 L8.83 8.08 L9.33 8.58 L9.50 9.33 L9.17 9.83 L8.25 10.25 L7.17 10.17 L5.75 9.33 L5.25 9.33 L4.83 9.75 L4.83 10.42 L5.58 11.33 L6.25 11.75 L7.17 12.00 L8.17 12.00 L9.58 11.58 L10.83 10.58 L11.25 9.50 L11.25 8.67 L11.00 8.00 L10.50 7.42 L7.00 5.83 L6.50 5.33 L6.50 4.42 L7.25 3.92 L8.08 3.92 L9.67 4.67 L10.33 4.58 L10.67 4.17 L10.67 3.50 L10.25 3.00 L8.50 2.25Z"/></svg></div><i class="bar"></i><div class="tag">Moda e estilo · Lages</div></div></div>
@@ -240,8 +344,8 @@ body.lock{overflow:hidden}
 </svg>
 <div class="topbar"><div class="item"><svg class="icon"><use href="#i-truck"></use></svg>FRETE GRÁTIS PARA TODO O BRASIL</div><span class="line"></span><div class="item"><svg class="icon"><use href="#i-card"></use></svg>PARCELE EM ATÉ 6X SEM JUROS</div><span class="line"></span><div class="item"><svg class="icon"><use href="#i-shield"></use></svg>COMPRA SEGURA</div></div>
 <header class="header"><div class="wrap header-inner"><a aria-label="Müd Store início" class="logo" href="#inicio"><img alt="Müd Store" src="assets/logo-mud-original.png"/></a><button aria-label="Abrir menu" class="mobile-menu-button bare" onclick="toggleMobileMenu(true)" type="button">☰</button><nav class="nav"><a class="active" href="#inicio">Início</a><a href="#arara">Arara</a><a href="#catalogo">Camisetas</a><a href="#catalogo">Camisetas de time</a><a href="#catalogo">Tênis</a><a href="#catalogo">Calções</a><a href="#marcas">Marcas</a></nav><label class="search"><svg class="icon"><use href="#i-search"></use></svg><input aria-label="Buscar produtos" id="searchBox" placeholder="Buscar produto, marca ou tamanho..."/></label><div class="actions"><button aria-label="Buscar produtos" class="bare mobile-top" onclick="toggleMobileSearch()"><svg class="icon"><use href="#i-search"></use></svg></button><button aria-label="Minha conta" class="bare" onclick="showInfo('Minha conta','Área de cadastro e login a integrar quando a loja estiver pronta.')"><svg class="icon"><use href="#i-user"></use></svg></button><button aria-label="Sacola" class="bare" onclick="showBag()"><svg class="icon"><use href="#i-bag"></use></svg><span class="count" id="bagCount">0</span></button></div></div></header>
-<div aria-hidden="true" class="mobile-nav" id="mobileNav"><div class="mobile-nav-head"><strong>EXPLORAR MÜD</strong><button aria-label="Fechar menu" onclick="toggleMobileMenu(false)">✕</button></div><a href="#inicio" onclick="toggleMobileMenu(false)">Início</a><a href="#arara" onclick="goCategory('Camisetas');toggleMobileMenu(false)">Camisetas</a><a href="#arara" onclick="goCategory('Camisetas de time');toggleMobileMenu(false)">Camisetas de time</a><a href="#catalogo" onclick="goCategory('Tênis');toggleMobileMenu(false)">Tênis</a><a href="#catalogo" onclick="goCategory('Calções');toggleMobileMenu(false)">Calções</a><a href="#catalogo" onclick="toggleMobileMenu(false)">Todas as peças</a></div><main><div id="homeView">
-<section class="hero" id="inicio"><div class="hero-scene" aria-hidden="true"><div class="scene-assembly">
+<div aria-hidden="true" class="mobile-nav" id="mobileNav"><div class="mobile-nav-head"><strong>EXPLORAR MÜD</strong><button aria-label="Fechar menu" onclick="toggleMobileMenu(false)">✕</button></div><a href="#inicio" onclick="toggleMobileMenu(false)">Início</a><a href="#arara" onclick="toggleMobileMenu(false)">Arara interativa</a><a href="#arara" onclick="goCategory('Camisetas');toggleMobileMenu(false)">Camisetas</a><a href="#arara" onclick="goCategory('Camisetas de time');toggleMobileMenu(false)">Camisetas de time</a><a href="#catalogo" onclick="goCategory('Tênis');toggleMobileMenu(false)">Tênis</a><a href="#catalogo" onclick="goCategory('Calções');toggleMobileMenu(false)">Calções</a><a href="#catalogo" onclick="toggleMobileMenu(false)">Todas as peças</a></div><main><div id="homeView">
+<div id="heroCarousel" role="region" aria-label="Campanhas MÜD"><section class="hero" id="inicio" data-slide="0"><div class="hero-scene" aria-hidden="true"><div class="scene-assembly">
 <div class="scene-base"></div>
 <img class="scene-part scene-rack" src="assets/hero-rack-original.webp" alt="">
 <img class="scene-part scene-stack" src="assets/hero-stack-original.webp" alt="">
@@ -249,7 +353,8 @@ body.lock{overflow:hidden}
 <img class="scene-part scene-bag" src="assets/hero-bag-original.webp" alt="">
 <div class="scene-light scene-light-one"></div><div class="scene-light scene-light-two"></div>
 </div></div><div class="wrap hero-contents"><div class="hero-copy"><div class="eyebrow">MODA E ESTILO EM LAGES, SC</div><h1 class="display"><span class="hero-line">ESTILO QUE</span><span class="hero-line second"><span class="red">MARCA.</span></span></h1><p class="hero-description">Peças selecionadas para quem quer presença, identidade e atitude.</p><a class="lightbutton" href="#catalogo">Ver coleção <svg class="icon sm"><use href="#i-arrow"></use></svg></a><div class="hero-dots"><i></i><i></i><i></i></div></div></div></section>
-<section class="section-light category-section" id="arara"><div class="wrap"><div class="category-grid">
+<section class="campaign" data-slide="1" hidden><img class="campaign-photo" src="assets/camiseta-time.jpg" alt="Camiseta de time da coleção MÜD" loading="lazy"><div class="wrap campaign-inner"><div class="campaign-copy"><div class="eyebrow">MÜD STORE · SPORT STYLE</div><h2 class="display">DENTRO E FORA <span class="red">DE CAMPO.</span></h2><p>Camisas de time para levar sua paixão ao estilo do dia a dia.</p><a class="lightbutton" href="#catalogo?categoria=Camisetas%20de%20time">Explorar camisas de time <svg class="icon sm"><use href="#i-arrow"></use></svg></a></div></div></section><section class="campaign sneakers" data-slide="2" hidden><img class="campaign-photo" src="assets/tenis-preto.jpg" alt="Tênis selecionado pela MÜD" loading="lazy"><div class="wrap campaign-inner"><div class="campaign-copy"><div class="eyebrow">MÜD STORE · SNEAKERS</div><h2 class="display">PASSOS COM <span class="red">IDENTIDADE.</span></h2><p>Encontre o tênis que completa seu estilo.</p><a class="lightbutton" href="#catalogo?categoria=T%C3%AAnis">Explorar tênis <svg class="icon sm"><use href="#i-arrow"></use></svg></a></div></div></section><div class="hero-controls"><button id="heroPrev" aria-label="Banner anterior" type="button">‹</button><button class="slide-dot" data-goto="0" aria-label="Estilo que marca" aria-current="true" type="button"></button><button class="slide-dot" data-goto="1" aria-label="Camisas de time" aria-current="false" type="button"></button><button class="slide-dot" data-goto="2" aria-label="Tênis" aria-current="false" type="button"></button><button id="heroNext" aria-label="Próximo banner" type="button">›</button><button class="slide-pause" id="heroPause" aria-label="Pausar banners" type="button">Ⅱ</button></div></div>
+<section class="section-light category-section" id="categorias"><div class="wrap"><div class="category-head"><h2>Explore seu estilo</h2><div class="category-arrows"><button id="catPrev" type="button" aria-label="Categorias anteriores">‹</button><button id="catNext" type="button" aria-label="Mais categorias">›</button></div></div><div class="category-grid" id="categoryRail">
 <a class="category" data-category="Camisetas" href="#catalogo"><img alt="Camisetas reais" src="assets/camiseta-preta.jpg"/><span class="category-copy"><strong>Camisetas</strong><small>Ver produtos →</small></span></a>
 <a class="category" data-category="Camisetas de time" href="#catalogo"><img alt="Camisas de time" src="assets/camiseta-time.jpg"/><span class="category-copy"><strong>Camisetas<br/>de time</strong><small>Ver produtos →</small></span></a>
 <a class="category" data-category="Tênis" href="#catalogo"><img alt="Tênis reais" src="assets/tenis-branco.jpg"/><span class="category-copy"><strong>Tênis</strong><small>Ver produtos →</small></span></a>
@@ -257,6 +362,7 @@ body.lock{overflow:hidden}
 <a class="category" data-category="Acessórios" href="#catalogo"><img alt="Acessórios da loja" src="assets/original-07.jpg"/><span class="category-copy"><strong>Acessórios</strong><small>Ver produtos →</small></span></a>
 <a class="category" data-category="Conjuntos" href="#catalogo"><img alt="Conjuntos" src="assets/conjunto.jpg"/><span class="category-copy"><strong>Conjuntos</strong><small>Ver produtos →</small></span></a>
 </div></div></section>
+<section class="arara-editorial" id="arara" aria-labelledby="araraHeading"><div class="wrap"><div class="arara-heading"><div><div class="eyebrow">EXPERIÊNCIA MÜD · LAGES, SC</div><h2 id="araraHeading">NA <em>ARARA.</em></h2><p>Explore a arara da loja como se estivesse aqui. Arraste para navegar, toque numa camiseta e veja frente e costas.</p></div><a class="arara-link" href="#catalogo?categoria=Camisetas">Ver todas as camisetas →</a></div><div class="arara-live"><iframe id="mudRack" title="Arara interativa original da MÜD Store" loading="lazy" allow="fullscreen" src="/arara.html"></iframe></div><div class="arara-footer"><span>Uma experiência interativa da MÜD Store.</span><a href="/arara.html" target="_blank" rel="noopener">Abrir arara em outra aba ↗</a></div></div></section>
 <section class="section-light"><div class="wrap benefits"><div class="benefit"><svg class="icon lg"><use href="#i-truck"></use></svg><span>Frete grátis<br/>para todo o Brasil</span></div><div class="benefit"><svg class="icon lg"><use href="#i-card"></use></svg><span>Parcele em até<br/>6x sem juros</span></div><div class="benefit"><svg class="icon lg"><use href="#i-shield"></use></svg><span>Compra 100%<br/>segura</span></div><div class="benefit"><svg class="icon lg"><use href="#i-rotate"></use></svg><span>Troca fácil<br/>e sem burocracia</span></div></div></section>
 <section class="section-light"><div class="wrap"><div class="feature" id="marcas"><div class="feature-images"><img alt="Arara e camisetas da coleção Essenciais MÜD" src="assets/essenciais-referencia.jpg"/></div><div class="feature-content"><div class="smalltop">NOVA COLEÇÃO</div><h2 class="feature-title">ESSENCIAIS <em>MÜD</em></h2><p class="feature-copy">Básicos, atemporais e com caimento perfeito.</p><a class="lightbutton" href="#catalogo">Conhecer coleção <svg class="icon sm"><use href="#i-arrow"></use></svg></a></div></div></div></section>
 <section class="section-light home-products"><div class="wrap"><div class="section-top"><h2>NOVIDADES MÜD</h2><a class="view-all" href="#catalogo?colecao=novidades">Ver todas →</a></div><div class="product-grid" id="homeNew"></div></div></section><section class="section-light home-products"><div class="wrap"><div class="section-top"><h2>SELEÇÃO MÜD</h2><a class="view-all" href="#catalogo">Ver coleção →</a></div><div class="product-grid" id="homeFeatured"></div></div></section><section class="section-light home-products" id="brandBrowse"><div class="wrap"><div class="section-top"><h2>EXPLORE POR MARCA</h2></div><div class="brand-row"><a href="#catalogo?marca=Nike">NIKE</a><a href="#catalogo?marca=Adidas">ADIDAS</a><a href="#catalogo?marca=Outras">OUTRAS MARCAS</a></div></div></section>
@@ -266,6 +372,7 @@ body.lock{overflow:hidden}
 <div aria-hidden="true" class="drawer-overlay" id="cartOverlay" onclick="toggleCart(false)"></div><aside aria-hidden="true" aria-label="Sacola de compras" class="cart-drawer" id="cartDrawer"><div class="drawer-head"><div><small>MÜD STORE</small><h2>Sua sacola <span id="drawerCount">(0)</span></h2></div><button aria-label="Fechar sacola" class="drawer-close" onclick="toggleCart(false)">✕</button></div><div class="drawer-list" id="cartList"></div><div class="drawer-bottom"><div class="drawer-total"><span>Subtotal demonstrativo</span><strong id="cartSubtotal">R$ 0,00</strong></div><p>Este protótipo não realiza pagamentos. Confirme preços, tamanhos e estoque diretamente com a loja.</p><button class="drawer-cta" id="cartContinue" onclick="toggleCart(false)">Continuar explorando</button><button class="drawer-secondary" onclick="clearCart()">Limpar sacola</button></div></aside><div class="floatbag" id="toast" role="status"></div>
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal-content"><button class="modal-close" onclick="closeModal()">×</button><img alt="Produto" id="modalImg" src="assets/camiseta-preta.jpg"/><div class="modal-body"><h2 id="modalName"></h2><p id="modalDescription" style="color:#777;line-height:1.5"></p><p id="modalPrice" style="font-weight:900;font-size:23px"></p><button class="filter-action" id="modalAdd">Adicionar à sacola</button><p style="font-size:11px;color:#aaa">Dados demonstrativos para aprovação do design.</p></div></div></div>
 <script>
+window.MUD_WA='5549999119965';
 const I=(name,cls='')=>`<svg class="icon ${cls}"><use href="#i-${name}"/></svg>`;
 const products=[
 {id:1,name:'Camiseta branca estampada',cat:'Camisetas',brand:'Outras',price:129.90,img:'camiseta-branca.jpg',new:true},
@@ -322,5 +429,30 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();toggle
 window.addEventListener('hashchange',route);route();
 (function(){const el=byId('intro');let finished=false;function finish(){if(finished)return;finished=true;el.classList.add('out');document.body.classList.remove('lock');setTimeout(()=>el.remove(),1000);}if(matchMedia('(prefers-reduced-motion: reduce)').matches||routeMode!=='home'){el.remove();document.body.classList.remove('lock');return;}el.addEventListener('click',finish);setTimeout(finish,3200);setTimeout(finish,5000);})();
 function toggleMobileSearch(){const header=document.querySelector('.header');if(!header)return;header.classList.toggle('searching');if(header.classList.contains('searching')){const input=document.getElementById('searchBox');if(input)input.focus();}}
+
+(function initPresentation(){
+  const root=document.getElementById('heroCarousel');
+  const slides=Array.from(root.querySelectorAll('[data-slide]')),dots=Array.from(root.querySelectorAll('[data-goto]'));
+  const pause=document.getElementById('heroPause');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let current=0,paused=reduced,hover=false,focus=false;
+  function select(n){current=(n+slides.length)%slides.length;slides.forEach((s,i)=>s.hidden=i!==current);dots.forEach((d,i)=>d.setAttribute('aria-current',String(i===current)));}
+  function updatePause(){pause.textContent=paused?'▶':'Ⅱ';pause.setAttribute('aria-label',paused?'Reproduzir banners':'Pausar banners');}
+  document.getElementById('heroPrev').onclick=()=>select(current-1);
+  document.getElementById('heroNext').onclick=()=>select(current+1);
+  dots.forEach(d=>d.onclick=()=>select(Number(d.dataset.goto)));
+  pause.onclick=()=>{paused=!paused;updatePause();};
+  root.addEventListener('mouseenter',()=>hover=true);root.addEventListener('mouseleave',()=>hover=false);
+  root.addEventListener('focusin',()=>focus=true);root.addEventListener('focusout',e=>{if(!root.contains(e.relatedTarget))focus=false;});
+  let x=null;
+  root.addEventListener('touchstart',e=>{x=e.changedTouches[0].clientX},{passive:true});
+  root.addEventListener('touchend',e=>{if(x!==null&&Math.abs(e.changedTouches[0].clientX-x)>55)select(current+(e.changedTouches[0].clientX<x?1:-1));x=null;},{passive:true});
+  updatePause();select(0);
+  setInterval(()=>{if(!paused&&!hover&&!focus&&!document.hidden&&!document.getElementById('homeView').hidden&&root.getBoundingClientRect().bottom>0&&!document.getElementById('intro'))select(current+1);},6500);
+  const rail=document.getElementById('categoryRail');
+  const scrollCat=dir=>rail.scrollBy({left:dir*Math.max(150,rail.clientWidth*.65),behavior:reduced?'instant':'smooth'});
+  document.getElementById('catPrev').onclick=()=>scrollCat(-1);
+  document.getElementById('catNext').onclick=()=>scrollCat(1);
+})();
 </script>
 </body></html>
