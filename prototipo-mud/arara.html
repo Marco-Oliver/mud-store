@@ -47,20 +47,35 @@ canvas{z-index:1}
 @media(max-width:760px){.info{right:10px;left:10px;width:auto;top:auto;bottom:10px;transform:translateY(20px);padding:16px 16px 14px}.info.on{transform:none}.info h2{font-size:20px}.info p{display:none}.sz button{min-width:36px;height:36px}.bot{bottom:52px}.amb .neonf{bottom:calc(9% + 40px)}}
 
 
-/* Arara MÜD — cenário da vitrine atual, sem paginação. */
-html.emb,html.emb body{background:#100306}
-.amb{background:linear-gradient(90deg,#130306eb 0%,#3105097a 42%,#1606087a 75%,#100306db 100%),linear-gradient(0deg,#080708 0%,transparent 30%),url("assets/hero-base-original.webp") center 52%/cover no-repeat}
+
+/* Showroom claro — parede mineral, piso e luz difusa de loja. */
+html.emb,html.emb body{background:#e8e7e4}
+.amb{
+ background:
+ linear-gradient(90deg,rgba(88,84,79,.12),transparent 13%,transparent 87%,rgba(88,84,79,.10)),
+ radial-gradient(ellipse at 48% 5%,#fff 0%,#f4f3f0 29%,#e5e3df 78%);
+}
 .amb .wm,.amb .neonf{display:none}
-.amb .spot{top:0;height:75%;width:100%;background:radial-gradient(ellipse at 46% 0%,#ffffff14,transparent 65%);filter:none}
-.amb .floor{bottom:11%;width:96%;height:28%;background:radial-gradient(ellipse at 50% 70%,#0009,transparent 72%)}
-.amb:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#08050855,transparent 13%,transparent 87%,#08050855);pointer-events:none}
+.amb:before{
+ content:"";position:absolute;inset:0 0 23%;
+ background:repeating-linear-gradient(90deg,transparent 0,transparent calc(25% - 1px),#8881780c calc(25% - 1px),#8881780c 25%);
+ pointer-events:none;
+}
+.amb:after{
+ content:"";position:absolute;inset:76% 0 0;
+ background:linear-gradient(180deg,#d2d0cb 0%,#e5e3df 18%,#eceae7 100%);
+ border-top:1px solid #c4c1bb;box-shadow:0 -4px 18px #6a625710;
+ pointer-events:none;
+}
+.amb .spot{top:-8%;height:84%;width:100%;background:radial-gradient(ellipse at 50% 0%,#fff9,transparent 67%);filter:none}
+.amb .floor{z-index:1;bottom:18%;width:94%;height:12%;background:radial-gradient(ellipse at 50% 65%,#38332e21 0%,#38332e0c 35%,transparent 72%);filter:blur(10px)}
 .rack-nav{display:flex;align-items:center;justify-content:center;gap:12px;margin:8px auto 0;max-width:min(530px,92vw)}
-.rack-nav button{height:34px;width:38px;flex-shrink:0;background:#ffffff0d;border:1px solid #ffffff45;color:white;border-radius:6px;font-size:22px;line-height:1;cursor:pointer}
-.rack-nav button:hover{border-color:#ef142a}.rack-nav button:disabled{opacity:.3;cursor:default}
+.rack-nav button{height:34px;width:38px;flex-shrink:0;background:#faf9f7e6;border:1px solid #bcbab6;color:#202020;border-radius:6px;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 1px 2px #00000008}
+.rack-nav button:hover{border-color:#d91b2b;color:#d91b2b}.rack-nav button:disabled{opacity:.35;cursor:default}
 .rack-track{flex:1;display:flex;align-items:center;gap:12px;min-width:0}
-.rack-track input{accent-color:#ef142a;min-width:0;flex:1;cursor:ew-resize;height:24px}
-.rack-track span{font-size:11px;color:#eee;white-space:nowrap}
-.emb .bot{bottom:12px;padding:0 14px}.bot p{font-size:12px}
+.rack-track input{accent-color:#262626;min-width:0;flex:1;cursor:ew-resize;height:24px}
+.rack-track span{font-size:11px;color:#484746;white-space:nowrap;font-weight:600}
+.emb .bot{bottom:12px;padding:0 14px}.bot p{font-size:12px;color:#555452}
 .tabs button:disabled{opacity:.35;cursor:not-allowed}
 canvas{touch-action:pan-y}
 @media(max-width:760px){.emb .bot{bottom:9px}.rack-nav{gap:6px;margin-top:6px}.rack-track{gap:7px}.bot p{font-size:11px}.rack-track span{font-size:10px}}
@@ -88,15 +103,15 @@ document.getElementById('tk').innerHTML=Array(8).fill(['Novidades','Peças uniss
 
 const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputEncoding=THREE.sRGBEncoding;document.body.prepend(r.domElement);
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(28,1,.1,100);
-scene.add(new THREE.HemisphereLight(0xffffff,0x302729,1.06));
+scene.add(new THREE.HemisphereLight(0xffffff,0x9a9792,1.0));
 const key=new THREE.DirectionalLight(0xffffff,.75);key.position.set(3,5,8);scene.add(key);
-const fill=new THREE.DirectionalLight(0xff646c,.32);fill.position.set(-6,1,-4);scene.add(fill);const fill2=new THREE.DirectionalLight(0xffeeee,.36);fill2.position.set(6,-1,-3);scene.add(fill2);
+const fill=new THREE.DirectionalLight(0xfff7ef,.34);fill.position.set(-6,1,-4);scene.add(fill);const fill2=new THREE.DirectionalLight(0xffffff,.32);fill2.position.set(6,-1,-3);scene.add(fill2);
 
 const N=DATA.length,GAP=.82,RY=1.05,SW=1.45,SH=1.82,D=.02;
 let pan=0,panGoal=0,panMin=0,panMax=0,viewHalf=0,worldPerPixel=0,firstFit=true;
 const LEN=(N-1)*GAP+2.4;
 const rackGroup=new THREE.Group();scene.add(rackGroup);
-const metal=new THREE.MeshStandardMaterial({color:0xb9b9b9,metalness:.85,roughness:.3});
+const metal=new THREE.MeshStandardMaterial({color:0x444444,metalness:.52,roughness:.4});
 const rail=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,LEN,16),metal);rail.rotation.z=Math.PI/2;rail.position.y=RY;rackGroup.add(rail);
 const neon=new THREE.Mesh(new THREE.PlaneGeometry(LEN*.9,.03),new THREE.MeshBasicMaterial({color:0xff1a28}));neon.position.set(0,RY-.08,-.35);
 [-1,1].forEach(s=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.09,16),metal);c.rotation.z=Math.PI/2;c.position.set(s*LEN/2,RY,0);rackGroup.add(c);});
