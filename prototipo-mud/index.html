@@ -219,24 +219,19 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .product img[data-new-photo]{object-fit:contain;background:#eee}
 @media(max-width:760px){.mud-original-rack{padding:23px 0 18px;scroll-margin-top:70px}.rack-heading{align-items:start;flex-direction:column;gap:12px}.mud-rack-frame{height:clamp(440px,69svh,580px);border-radius:9px}.rack-photo-view img{height:102px}.modal-content{max-height:90svh;overflow-y:auto}}
 
-/* Editorial category rail — photographs from the existing MÜD project. */
-.category-section{padding:24px 0 18px}
-.category-header{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:14px}
-.category-header h2{font-family:"Roboto Condensed","Arial Narrow",Arial,sans-serif;font-size:clamp(22px,2.6vw,32px);font-weight:1000;font-style:italic;letter-spacing:-.04em;margin:0;line-height:1.1;text-transform:uppercase}
-.category-header p{margin:6px 0 0;color:#656565;font-size:12px}
-.category-controls{display:none;gap:7px}
-.category-controls button{width:36px;height:36px;border:1px solid #dedede;border-radius:50%;background:#fff;color:#111;font-size:22px;line-height:1;display:grid;place-items:center}
-.category-controls button:disabled{opacity:.35;cursor:default}
-#categoryRail{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
-#categoryRail .category{height:auto;min-width:0;aspect-ratio:1/1.14;display:block;position:relative;overflow:hidden;border:1px solid #dfdfdf;border-radius:10px;background:#e8e7e5;isolation:isolate;transition:box-shadow .22s,border-color .22s,transform .22s}
-#categoryRail .category img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.025) saturate(.96);transition:transform .3s ease}
-#categoryRail .category:after{background:linear-gradient(180deg,transparent 38%,#09090938 62%,#090909e8 100%)}
-#categoryRail .category-copy{position:absolute;inset:auto 0 0;margin:0;width:100%;padding:13px 10px 12px;text-align:center;color:white}
-#categoryRail .category strong{font-size:clamp(13px,1.5vw,20px);letter-spacing:-.025em;line-height:1.05;font-weight:900;display:block;text-shadow:0 1px 6px #0006}
-#categoryRail .category small{margin:7px auto 0;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#fff;color:#111;border-radius:4px;padding:5px 12px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
-#categoryRail .category:hover{transform:translateY(-2px);border-color:#111;box-shadow:0 8px 18px #0002}
-#categoryRail .category:hover img{transform:scale(1.045)}
-#categoryRail .category:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+/* Compact category cards: original MÜD composition, clearer photography. */
+.category-section{padding:17px 0 12px}
+#categoryRail{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px}
+#categoryRail .category{height:clamp(94px,8.1vw,116px);min-width:0;aspect-ratio:auto;display:flex;align-items:center;position:relative;overflow:hidden;border:1px solid #e4e4e5;border-radius:11px;background:#f0f0f0;isolation:isolate;transition:box-shadow .22s,border-color .22s,transform .22s}
+#categoryRail .category img{position:absolute;inset:0 auto 0 0;width:54%;height:100%;object-fit:cover;filter:contrast(1.03) saturate(.97);transition:transform .3s ease}
+#categoryRail .category:after{background:linear-gradient(90deg,transparent 0%,transparent 35%,#f0f0f01a 45%,#f0f0f0 56%,#f0f0f0 100%)}
+#categoryRail .category-copy{position:relative;inset:auto;margin:0 0 0 auto;width:52%;padding:7px 6px 7px 4px;text-align:left;color:#111}
+#categoryRail .category strong{font-size:clamp(12px,1.14vw,17px);letter-spacing:-.035em;line-height:1.04;font-weight:900;display:block;text-shadow:none}
+#categoryRail .category small{margin:8px 0 0;display:inline-flex;align-items:center;justify-content:flex-start;gap:4px;background:transparent;color:#545454;border-radius:0;padding:0;font-size:10px;font-weight:600;text-transform:none;letter-spacing:0}
+#categoryRail .category small span{color:var(--red);font-size:13px}
+#categoryRail .category:hover{transform:translateY(-2px);border-color:#c9c9c9;box-shadow:0 5px 14px #00000010}
+#categoryRail .category:hover img{transform:scale(1.04)}
+#categoryRail .category:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 #catalogo{scroll-margin-top:90px}
 .catalog-tools{display:flex;justify-content:flex-end;gap:8px;margin:0 0 10px}
 .catalog-tools button{border:1px solid #dadada;background:#fff;color:#222;border-radius:6px;padding:9px 14px;font-size:12px;font-weight:700}
@@ -247,10 +242,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .product .pname{min-height:2.5em}
 .product .add{min-height:38px}
 @media(max-width:900px){
-.category-controls{display:flex}
-#categoryRail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#b9b9b9 transparent;padding:2px 1px 7px}
-#categoryRail .category{flex:0 0 27%;scroll-snap-align:start;aspect-ratio:1/1.13}
-#categoryRail .category strong{font-size:17px}
+#categoryRail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#categoryRail .category{height:105px}
+#categoryRail .category strong{font-size:16px}
 .catalog-tools{justify-content:space-between}
 #mobileFilters{display:flex;align-items:center;gap:12px}
 .catalog{display:grid;grid-template-columns:minmax(0,1fr);position:relative}
@@ -264,14 +258,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:560px){
-.category-section{padding:20px 0 13px}
-.category-header{align-items:center;margin-bottom:12px}
-.category-header h2{font-size:23px}
-.category-header p{font-size:11px;line-height:1.35}
-#categoryRail .category{flex-basis:43%;aspect-ratio:1/1.12}
-#categoryRail .category strong{font-size:16px}
-#categoryRail .category small{font-size:9px;padding:5px 10px}
-#categoryRail .category-copy{padding:11px 7px}
+ .category-section{padding:13px 0 10px}
+#categoryRail{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#categoryRail .category{height:90px;border-radius:9px}
+#categoryRail .category strong{font-size:13px}
+#categoryRail .category small{font-size:10px;margin-top:6px}
+#categoryRail .category-copy{padding:5px 5px 5px 3px}
 .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .product .photo{height:auto;aspect-ratio:4/5}
 .product .pname{font-size:12px;line-height:1.3}
@@ -308,7 +300,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 <img class="scene-part scene-bag" src="assets/hero-bag-original.webp" alt="">
 <div class="scene-light scene-light-one"></div><div class="scene-light scene-light-two"></div>
 </div></div><div class="wrap hero-contents"><div class="hero-copy"><div class="eyebrow">MODA E ESTILO EM LAGES, SC</div><h1 class="display"><span class="hero-line">ESTILO QUE</span><span class="hero-line second"><span class="red">MARCA.</span></span></h1><p class="hero-description">Peças selecionadas para quem quer presença, identidade e atitude.</p><a class="lightbutton" href="#catalogo">Ver coleção <svg class="icon sm"><use href="#i-arrow"></use></svg></a><div class="hero-dots"><i></i><i></i><i></i></div></div></div></section>
-<section class="section-light category-section" id="categorias"><div class="wrap"><div class="category-header"><div><h2>Explore por categoria</h2><p>Encontre o que combina com o seu estilo.</p></div><div class="category-controls"><button type="button" id="catPrev" aria-label="Categorias anteriores">‹</button><button type="button" id="catNext" aria-label="Próximas categorias">›</button></div></div><div class="category-grid" id="categoryRail"><a class="category" data-category="Camisetas" href="#catalogo"><img alt="Camisetas Adidas preta e branca" src="../img/g2.webp" style="object-position:50% 48%"/><span class="category-copy"><strong>Camisetas</strong><small>Confira <span aria-hidden="true">→</span></small></span></a><a class="category" data-category="Camisetas de time" href="#catalogo"><img alt="Camisa rubro-negra na arara" src="assets/mud-time-03.webp" style="object-position:50% 43%"/><span class="category-copy"><strong>Camisetas de time</strong><small>Confira <span aria-hidden="true">→</span></small></span></a><a class="category" data-category="Tênis" href="#catalogo"><img alt="Par de tênis marrom e branco" src="assets/tenis-marrom.jpg" style="object-position:50% 45%"/><span class="category-copy"><strong>Tênis</strong><small>Confira <span aria-hidden="true">→</span></small></span></a><a class="category" data-category="Calções" href="#catalogo"><img alt="Calções em várias cores" src="../img/g4.webp" style="object-position:50% 48%"/><span class="category-copy"><strong>Calções</strong><small>Confira <span aria-hidden="true">→</span></small></span></a><a class="category" data-category="Acessórios" href="#catalogo"><img alt="Chinelos slide branco e preto" src="../img/g3.webp" style="object-position:50% 53%"/><span class="category-copy"><strong>Acessórios</strong><small>Confira <span aria-hidden="true">→</span></small></span></a><a class="category" data-category="Conjuntos" href="#catalogo"><img alt="Conjunto esportivo preto e cinza" src="assets/conjunto.jpg" style="object-position:50% 40%"/><span class="category-copy"><strong>Conjuntos</strong><small>Confira <span aria-hidden="true">→</span></small></span></a></div></div></section>
+<section class="section-light category-section" id="categorias"><div class="wrap"><div class="category-grid" id="categoryRail"><a class="category" data-category="Camisetas" href="#catalogo"><img alt="Camisetas Adidas preta e branca" src="../img/g2.webp" style="object-position:50% 48%"/><span class="category-copy"><strong>Camisetas</strong><small>Ver produtos <span aria-hidden="true">→</span></small></span></a><a class="category" data-category="Camisetas de time" href="#catalogo"><img alt="Camisa rubro-negra na arara" src="assets/mud-time-03.webp" style="object-position:50% 43%"/><span class="category-copy"><strong>Camisetas<br/>de time</strong><small>Ver produtos <span aria-hidden="true">→</span></small></span></a><a class="category" data-category="Tênis" href="#catalogo"><img alt="Par de tênis marrom e branco" src="assets/tenis-marrom.jpg" style="object-position:50% 45%"/><span class="category-copy"><strong>Tênis</strong><small>Ver produtos <span aria-hidden="true">→</span></small></span></a><a class="category" data-category="Calções" href="#catalogo"><img alt="Calções em várias cores" src="../img/g4.webp" style="object-position:50% 48%"/><span class="category-copy"><strong>Calções</strong><small>Ver produtos <span aria-hidden="true">→</span></small></span></a><a class="category" data-category="Acessórios" href="#catalogo"><img alt="Chinelos slide branco e preto" src="../img/g3.webp" style="object-position:50% 53%"/><span class="category-copy"><strong>Acessórios</strong><small>Ver produtos <span aria-hidden="true">→</span></small></span></a><a class="category" data-category="Conjuntos" href="#catalogo"><img alt="Conjunto esportivo preto e cinza" src="assets/conjunto.jpg" style="object-position:50% 40%"/><span class="category-copy"><strong>Conjuntos</strong><small>Ver produtos <span aria-hidden="true">→</span></small></span></a></div></div></section>
 <section class="mud-original-rack" id="arara"><div class="wrap"><div class="rack-heading"><div><h2>Na <em>arara.</em></h2><p>Explore a arara completa da MÜD. Arraste para os lados e toque numa camiseta para ver os detalhes.</p></div><a href="#catalogo" onclick="goCategory('Camisetas')">Ver camisetas →</a></div><div class="mud-rack-frame"><iframe src="/prototipo-mud/arara.html" title="Arara interativa da MÜD Store" loading="lazy" allow="fullscreen"></iframe></div><div class="rack-photos" aria-label="Novas fotografias da loja"><button class="rack-photo-view" type="button" onclick="showRackPhoto('mud-nov-26-01.webp')" aria-label="Ampliar foto 1 da coleção"><img loading="lazy" src="assets/mud-nov-26-01.webp" alt="Fotografia 1 das camisetas da MÜD"></button><button class="rack-photo-view" type="button" onclick="showRackPhoto('mud-nov-26-02.webp')" aria-label="Ampliar foto 2 da coleção"><img loading="lazy" src="assets/mud-nov-26-02.webp" alt="Fotografia 2 das camisetas da MÜD"></button><button class="rack-photo-view" type="button" onclick="showRackPhoto('mud-nov-26-03.webp')" aria-label="Ampliar foto 3 da coleção"><img loading="lazy" src="assets/mud-nov-26-03.webp" alt="Fotografia 3 das camisetas da MÜD"></button><button class="rack-photo-view" type="button" onclick="showRackPhoto('mud-nov-26-04.webp')" aria-label="Ampliar foto 4 da coleção"><img loading="lazy" src="assets/mud-nov-26-04.webp" alt="Fotografia 4 das camisetas da MÜD"></button><button class="rack-photo-view" type="button" onclick="showRackPhoto('mud-nov-26-21.webp')" aria-label="Ampliar foto 5 da coleção"><img loading="lazy" src="assets/mud-nov-26-21.webp" alt="Fotografia 5 das camisetas da MÜD"></button><button class="rack-photo-view" type="button" onclick="showRackPhoto('mud-nov-26-22.webp')" aria-label="Ampliar foto 6 da coleção"><img loading="lazy" src="assets/mud-nov-26-22.webp" alt="Fotografia 6 das camisetas da MÜD"></button><button class="rack-photo-view" type="button" onclick="showRackPhoto('mud-nov-26-23.webp')" aria-label="Ampliar foto 7 da coleção"><img loading="lazy" src="assets/mud-nov-26-23.webp" alt="Fotografia 7 das camisetas da MÜD"></button><button class="rack-photo-view" type="button" onclick="showRackPhoto('mud-nov-26-24.webp')" aria-label="Ampliar foto 8 da coleção"><img loading="lazy" src="assets/mud-nov-26-24.webp" alt="Fotografia 8 das camisetas da MÜD"></button></div></div></section>
 <section class="section-light"><div class="wrap benefits"><div class="benefit"><svg class="icon lg"><use href="#i-truck"></use></svg><span>Frete grátis<br/>para todo o Brasil</span></div><div class="benefit"><svg class="icon lg"><use href="#i-card"></use></svg><span>Parcele em até<br/>6x sem juros</span></div><div class="benefit"><svg class="icon lg"><use href="#i-shield"></use></svg><span>Compra 100%<br/>segura</span></div><div class="benefit"><svg class="icon lg"><use href="#i-rotate"></use></svg><span>Troca fácil<br/>e sem burocracia</span></div></div></section>
 <section class="section-light"><div class="wrap"><div class="feature" id="marcas"><div class="feature-images"><img alt="Arara e camisetas da coleção Essenciais MÜD" src="assets/essenciais-referencia.jpg"/></div><div class="feature-content"><div class="smalltop">NOVA COLEÇÃO</div><h2 class="feature-title">ESSENCIAIS <em>MÜD</em></h2><p class="feature-copy">Básicos, atemporais e com caimento perfeito.</p><a class="lightbutton" href="#catalogo">Conhecer coleção <svg class="icon sm"><use href="#i-arrow"></use></svg></a></div></div></div></section>
@@ -387,10 +379,6 @@ document.getElementById('searchBox').addEventListener('input',()=>{selectedCateg
 document.querySelectorAll('.nav a').forEach(a=>{let t=a.textContent.trim().toLowerCase();let map={'camisetas':'Camisetas','camisetas de time':'Camisetas de time','tênis':'Tênis','calções':'Calções'};if(map[t])a.addEventListener('click',e=>{e.preventDefault();goCategory(map[t]);})});
 // Enable mobile category menu via the real hamburger button.
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){toggleCart(false);toggleMobileMenu(false)}});
-const catRail=document.getElementById('categoryRail');const catPrev=document.getElementById('catPrev'),catNext=document.getElementById('catNext');
-function refreshCategories(){catPrev.disabled=catRail.scrollLeft<2;catNext.disabled=catRail.scrollLeft+catRail.clientWidth>=catRail.scrollWidth-2;}
-function moveCategories(dir){catRail.scrollBy({left:dir*Math.max(130,catRail.clientWidth*.65),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
-catPrev.onclick=()=>moveCategories(-1);catNext.onclick=()=>moveCategories(1);catRail.addEventListener('scroll',refreshCategories,{passive:true});window.addEventListener('resize',refreshCategories);refreshCategories();
 const mf=document.getElementById('mobileFilters'),filters=document.getElementById('catalogFilters');
 mf.onclick=()=>{const open=filters.classList.toggle('mobile-filter-open');mf.setAttribute('aria-expanded',String(open));mf.querySelector('span').textContent=open?'Ocultar filtros':'Filtros';};
 document.getElementById('filterButton').addEventListener('click',()=>{filters.classList.remove('mobile-filter-open');mf.setAttribute('aria-expanded','false');mf.querySelector('span').textContent='Filtros';});
