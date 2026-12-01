@@ -46,24 +46,28 @@ canvas{z-index:1}
 .dim .bot,.dim .lbl{opacity:0}.lbl{transition:opacity .4s}
 @media(max-width:760px){.info{right:10px;left:10px;width:auto;top:auto;bottom:10px;transform:translateY(20px);padding:16px 16px 14px}.info.on{transform:none}.info h2{font-size:20px}.info p{display:none}.sz button{min-width:36px;height:36px}.bot{bottom:52px}.amb .neonf{bottom:calc(9% + 40px)}}
 
-/* MÜD showroom */
-html.emb,html.emb body{background:radial-gradient(ellipse at 53% 43%,#40090f 0%,#1a0609 38%,#09090a 76%);background-color:#09090a}
-.amb .wm{color:#ffffff03;-webkit-text-stroke:1px #ffffff0b;top:45%}
-.amb .spot{width:120%;background:radial-gradient(ellipse at 50% 0%,#fff1,transparent 65%)}
-.amb .floor{bottom:12%;width:95%;height:32%;background:radial-gradient(ellipse at 50% 75%,#0009,transparent 68%)}
-.amb .neonf{bottom:12%;opacity:.55;box-shadow:0 0 12px #f21a29,0 0 35px #f21a2944;animation:none}
-.amb:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0008,transparent 24%,transparent 76%,#0008);pointer-events:none}
-.rack-nav{display:flex;align-items:center;justify-content:center;gap:12px;margin:8px auto 0}
-.rack-nav button{height:34px;width:40px;background:#171719;border:1px solid #ffffff35;color:white;border-radius:5px;font-size:21px;line-height:1;cursor:pointer}
+
+/* Arara MÜD — cenário da vitrine atual, sem paginação. */
+html.emb,html.emb body{background:#100306}
+.amb{background:linear-gradient(90deg,#130306eb 0%,#3105097a 42%,#1606087a 75%,#100306db 100%),linear-gradient(0deg,#080708 0%,transparent 30%),url("assets/hero-base-original.webp") center 52%/cover no-repeat}
+.amb .wm,.amb .neonf{display:none}
+.amb .spot{top:0;height:75%;width:100%;background:radial-gradient(ellipse at 46% 0%,#ffffff14,transparent 65%);filter:none}
+.amb .floor{bottom:11%;width:96%;height:28%;background:radial-gradient(ellipse at 50% 70%,#0009,transparent 72%)}
+.amb:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#08050855,transparent 13%,transparent 87%,#08050855);pointer-events:none}
+.rack-nav{display:flex;align-items:center;justify-content:center;gap:12px;margin:8px auto 0;max-width:min(530px,92vw)}
+.rack-nav button{height:34px;width:38px;flex-shrink:0;background:#ffffff0d;border:1px solid #ffffff45;color:white;border-radius:6px;font-size:22px;line-height:1;cursor:pointer}
 .rack-nav button:hover{border-color:#ef142a}.rack-nav button:disabled{opacity:.3;cursor:default}
-.rack-nav span{font-size:12px;min-width:105px;color:#f3f3f3;letter-spacing:.025em}
-.emb .bot{bottom:9px}.bot p{font-size:12px}
+.rack-track{flex:1;display:flex;align-items:center;gap:12px;min-width:0}
+.rack-track input{accent-color:#ef142a;min-width:0;flex:1;cursor:ew-resize;height:24px}
+.rack-track span{font-size:11px;color:#eee;white-space:nowrap}
+.emb .bot{bottom:12px;padding:0 14px}.bot p{font-size:12px}
 .tabs button:disabled{opacity:.35;cursor:not-allowed}
-@media(max-width:760px){.emb .bot{bottom:7px}.rack-nav{margin-top:5px}.bot p{font-size:11px}}
+canvas{touch-action:pan-y}
+@media(max-width:760px){.emb .bot{bottom:9px}.rack-nav{gap:6px;margin-top:6px}.rack-track{gap:7px}.bot p{font-size:11px}.rack-track span{font-size:10px}}
 </style></head><body>
 <div class="top"><a class="logo" href="#" aria-label="MÜD Store"><svg class="mu" viewBox="0 0 120 62" aria-hidden="true"><path fill="#fff" fill-rule="evenodd" d="M84.17 25.00 L83.00 24.83 L80.92 25.25 L77.58 27.17 L76.75 28.17 L76.58 28.75 L76.33 45.75 L76.00 46.58 L75.42 47.08 L74.50 47.50 L73.17 47.75 L71.33 47.67 L69.50 46.92 L68.08 45.50 L67.33 43.92 L67.17 43.17 L67.50 25.75 L67.33 25.42 L66.50 25.08 L60.50 25.08 L59.92 25.42 L59.75 25.75 L59.42 44.00 L60.17 47.17 L61.25 49.08 L62.42 50.33 L64.50 51.75 L67.58 52.67 L70.00 52.75 L71.92 52.58 L75.42 51.50 L76.33 51.58 L77.92 52.50 L83.42 52.50 L84.00 52.08 L84.17 51.58 L84.08 49.75 L84.58 36.58 L84.58 25.50Z M79.50 14.67 L78.17 15.17 L77.08 16.17 L76.58 17.17 L76.50 18.00 L77.17 19.58 L77.92 20.33 L79.08 20.92 L80.50 21.00 L81.92 20.50 L82.83 19.67 L83.58 18.58 L83.75 17.33 L83.50 16.58 L82.25 15.25 L80.75 14.67Z M64.17 14.42 L62.33 15.17 L61.50 15.92 L60.92 17.00 L60.83 18.08 L61.25 19.33 L62.42 20.58 L63.92 21.17 L65.17 21.17 L66.50 20.67 L67.67 19.50 L68.08 18.50 L68.17 17.50 L67.83 16.33 L66.92 15.25 L65.50 14.50Z M113.33 8.42 L111.50 8.50 L109.58 9.33 L108.50 10.08 L107.25 11.33 L106.17 13.08 L105.67 15.25 L105.75 23.42 L105.50 24.17 L105.00 24.67 L104.42 24.83 L101.50 24.83 L99.00 25.17 L95.75 26.42 L93.33 28.00 L91.42 29.92 L89.17 33.17 L88.25 35.42 L87.67 39.17 L87.75 42.00 L88.25 44.83 L89.08 47.00 L90.33 49.00 L91.92 50.58 L93.92 51.83 L96.42 52.67 L98.08 52.83 L101.42 52.67 L104.00 51.75 L104.92 51.83 L106.33 52.58 L111.25 52.58 L111.67 52.42 L112.08 51.92 L112.92 29.25 L112.92 12.42 L113.17 10.83 L113.67 9.58 L113.67 8.75Z M104.42 29.50 L105.42 30.50 L105.17 45.83 L104.58 46.83 L102.83 47.92 L101.83 48.17 L99.25 48.00 L98.25 47.50 L96.92 46.33 L96.17 45.25 L95.75 44.17 L95.25 41.75 L95.25 39.00 L95.92 35.33 L97.08 32.75 L98.92 30.92 L100.92 29.83 L103.25 29.42Z M7.50 9.08 L5.50 13.00 L5.50 13.67 L6.25 14.00 L9.00 14.00 L10.67 13.08 L11.42 13.00 L11.75 13.42 L11.75 13.92 L10.17 17.58 L9.83 19.92 L9.50 49.58 L8.92 51.08 L6.25 53.67 L5.25 55.00 L5.08 56.17 L5.42 56.50 L8.67 56.58 L10.50 56.50 L11.50 56.25 L12.58 55.67 L13.33 55.00 L16.83 51.00 L17.00 50.25 L16.83 49.00 L17.00 27.17 L17.17 26.17 L17.42 25.83 L17.75 26.00 L18.75 28.58 L19.50 31.75 L22.33 39.17 L25.17 45.58 L27.08 49.42 L27.50 49.83 L28.25 50.08 L31.67 50.08 L34.50 49.92 L35.25 49.50 L35.75 48.83 L38.42 44.00 L41.67 37.25 L43.08 33.50 L44.67 30.17 L46.08 26.17 L46.67 25.42 L46.92 25.42 L47.33 26.00 L47.00 36.83 L47.00 51.58 L47.25 52.08 L47.75 52.33 L54.33 52.50 L54.83 52.17 L55.08 51.50 L55.25 15.83 L54.67 13.17 L52.83 9.17 L52.33 8.58 L51.00 8.25 L45.83 8.25 L45.08 8.75 L42.92 17.08 L40.00 25.83 L36.92 33.58 L34.25 39.25 L33.08 42.42 L32.42 43.00 L31.67 42.50 L31.08 41.33 L30.67 39.75 L30.00 38.42 L29.67 37.08 L27.08 30.50 L22.92 17.58 L22.67 16.08 L22.08 14.42 L21.00 9.58 L20.67 8.75 L20.08 8.33 L19.58 8.25 L8.58 8.33Z M107.17 5.83 L107.17 6.25 L107.58 6.42 L111.50 6.50 L112.25 6.17 L112.08 5.83 L111.00 5.83 L110.00 5.17 L109.67 4.42 L109.92 2.92 L109.50 2.92 L108.92 3.33 L108.25 4.75Z"/></svg><svg class="st" viewBox="0 0 76 16" aria-hidden="true"><path fill="#E31B23" fill-rule="evenodd" d="M65.33 2.58 L64.75 3.00 L64.42 4.25 L64.25 9.17 L64.42 11.00 L64.67 11.33 L65.42 11.67 L69.58 11.67 L70.17 11.08 L69.75 10.42 L69.33 10.25 L66.83 10.33 L66.00 9.67 L65.83 8.75 L66.08 8.08 L66.83 7.50 L68.67 7.58 L69.08 7.42 L69.33 7.00 L69.00 6.50 L68.58 6.33 L66.92 6.33 L66.50 6.17 L65.92 5.42 L65.92 4.83 L66.83 3.92 L69.42 3.92 L69.92 3.58 L70.00 3.00 L69.33 2.42Z M36.33 2.42 L34.58 3.00 L33.17 4.42 L32.50 5.75 L32.33 7.67 L33.00 9.58 L34.00 10.83 L35.25 11.58 L36.00 11.83 L37.25 11.92 L39.08 11.33 L40.33 10.33 L41.17 8.92 L41.42 7.83 L41.42 6.75 L41.00 5.17 L40.58 4.33 L39.67 3.25 L38.25 2.58Z M36.67 3.92 L37.75 4.00 L38.58 4.42 L39.42 5.42 L39.75 6.33 L39.75 7.58 L39.33 8.67 L38.25 9.92 L37.33 10.33 L36.42 10.33 L35.42 9.92 L34.67 9.08 L34.17 7.75 L34.17 6.58 L34.50 5.50 L35.50 4.33Z M49.67 2.58 L49.17 3.50 L49.25 7.83 L49.08 10.33 L49.33 11.17 L49.92 11.58 L50.58 11.50 L51.00 10.83 L51.17 8.92 L51.58 8.50 L52.08 8.50 L52.75 8.83 L53.75 9.75 L54.25 10.92 L54.75 11.42 L55.17 11.58 L55.67 11.50 L56.00 11.08 L55.92 10.42 L55.08 9.42 L54.67 8.58 L54.92 7.75 L55.67 6.83 L56.00 6.08 L56.00 4.67 L55.50 3.58 L54.67 2.83 L53.33 2.42 L50.25 2.33Z M51.92 4.00 L53.08 4.00 L53.58 4.25 L54.08 4.92 L54.00 6.00 L53.08 6.83 L51.83 6.83 L51.17 6.17 L51.17 4.67Z M19.25 2.42 L18.67 2.92 L18.75 3.58 L19.17 3.83 L20.42 4.00 L21.17 4.75 L21.08 10.33 L21.67 11.33 L22.42 11.42 L22.83 11.08 L23.00 10.67 L23.00 4.75 L23.75 4.00 L25.08 3.75 L25.33 3.50 L25.33 3.17 L25.00 2.75 L24.00 2.42Z M7.58 2.17 L6.42 2.50 L5.33 3.25 L4.83 4.17 L4.75 5.25 L5.00 5.83 L5.92 6.75 L8.83 8.08 L9.33 8.58 L9.50 9.33 L9.17 9.83 L8.25 10.25 L7.17 10.17 L5.75 9.33 L5.25 9.33 L4.83 9.75 L4.83 10.42 L5.58 11.33 L6.25 11.75 L7.17 12.00 L8.17 12.00 L9.58 11.58 L10.83 10.58 L11.25 9.50 L11.25 8.67 L11.00 8.00 L10.50 7.42 L7.00 5.83 L6.50 5.33 L6.50 4.42 L7.25 3.92 L8.08 3.92 L9.67 4.67 L10.33 4.58 L10.67 4.17 L10.67 3.50 L10.25 3.00 L8.50 2.25Z"/></svg></a><a href="#">← Voltar ao site</a></div>
 <div class="lbl"><small>Novidades na loja</small><h1>A <em>arara</em></h1></div>
-<div class="bot"><p>Toque numa camiseta · arraste para girar</p><div class="rack-nav"><button id="rackPrev" type="button" aria-label="Camisas anteriores">‹</button><span id="rackPage" aria-live="polite">Coleção MÜD</span><button id="rackNext" type="button" aria-label="Próximas camisas">›</button></div></div>
+<div class="bot"><p>Arraste para os lados para explorar · toque numa camiseta para ver detalhes</p><div class="rack-nav"><button id="rackPrev" type="button" aria-label="Mover arara para a esquerda">‹</button><div class="rack-track"><input type="range" id="rackScroll" min="0" max="1000" value="0" aria-label="Posição na arara"><span id="rackPage">26 peças</span></div><button id="rackNext" type="button" aria-label="Mover arara para a direita">›</button></div></div>
 <div class="amb" aria-hidden="true"><i class="spot"></i><b class="wm">MÜD</b><i class="floor"></i><i class="neonf"></i></div>
 <div class="info" id="info"><button class="cl" id="i-x">Fechar ✕</button><small id="i-n"></small><h2 id="i-t"></h2><p id="i-d"></p>
  <div class="tabs"><button id="i-f" class="on">Frente</button><button id="i-b">Costas</button></div>
@@ -84,21 +88,22 @@ document.getElementById('tk').innerHTML=Array(8).fill(['Novidades','Peças uniss
 
 const r=new THREE.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputEncoding=THREE.sRGBEncoding;document.body.prepend(r.domElement);
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(28,1,.1,100);
-scene.add(new THREE.HemisphereLight(0xffffff,0x3a0508,.9));
+scene.add(new THREE.HemisphereLight(0xffffff,0x302729,1.06));
 const key=new THREE.DirectionalLight(0xffffff,.75);key.position.set(3,5,8);scene.add(key);
-const fill=new THREE.DirectionalLight(0xff2a36,.9);fill.position.set(-6,1,-4);scene.add(fill);const fill2=new THREE.DirectionalLight(0xff2a36,.5);fill2.position.set(6,-1,-3);scene.add(fill2);
+const fill=new THREE.DirectionalLight(0xff646c,.32);fill.position.set(-6,1,-4);scene.add(fill);const fill2=new THREE.DirectionalLight(0xffeeee,.36);fill2.position.set(6,-1,-3);scene.add(fill2);
 
 const N=DATA.length,GAP=.82,RY=1.05,SW=1.45,SH=1.82,D=.02;
-let page=0,perPage=innerWidth<760?3:5;
-const LEN=4*GAP+2.4;
+let pan=0,panGoal=0,panMin=0,panMax=0,viewHalf=0,worldPerPixel=0,firstFit=true;
+const LEN=(N-1)*GAP+2.4;
+const rackGroup=new THREE.Group();scene.add(rackGroup);
 const metal=new THREE.MeshStandardMaterial({color:0xb9b9b9,metalness:.85,roughness:.3});
-const rail=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,LEN,16),metal);rail.rotation.z=Math.PI/2;rail.position.y=RY;scene.add(rail);
+const rail=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,LEN,16),metal);rail.rotation.z=Math.PI/2;rail.position.y=RY;rackGroup.add(rail);
 const neon=new THREE.Mesh(new THREE.PlaneGeometry(LEN*.9,.03),new THREE.MeshBasicMaterial({color:0xff1a28}));neon.position.set(0,RY-.08,-.35);
-[-1,1].forEach(s=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.09,16),metal);c.rotation.z=Math.PI/2;c.position.set(s*LEN/2,RY,0);scene.add(c);});
+[-1,1].forEach(s=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.09,16),metal);c.rotation.z=Math.PI/2;c.position.set(s*LEN/2,RY,0);rackGroup.add(c);});
 
 function fit(){const w=innerWidth,h=innerHeight;r.setSize(w,h);cam.aspect=w/h;
   const fovH=2*Math.atan(Math.tan(THREE.MathUtils.degToRad(cam.fov/2))*cam.aspect);
-  const half=w<760?((perPage-1)*GAP/2+SW*.55):(LEN/2+.2);const dist=Math.max(half/Math.tan(fovH/2),SH*(w<760?3.2:3.6));const cy=RY-SH*.62;cam.position.set(0,cy+.1,dist);cam.lookAt(0,cy,0);cam.updateProjectionMatrix();}
+  const desiredHalf=w<760?1.75:Math.min(5.0,Math.max(3.15,w/270));const dist=Math.max(desiredHalf/Math.tan(fovH/2),SH*3.4);const cy=RY-SH*.62;cam.position.set(0,cy+.1,dist);cam.lookAt(0,cy,0);cam.updateProjectionMatrix();cam.updateMatrixWorld();viewHalf=dist*Math.tan(fovH/2);worldPerPixel=2*viewHalf/w;panMax=Math.max(0,LEN/2-viewHalf);panMin=-panMax;if(firstFit){pan=panGoal=panMin;firstFit=false;}else{panGoal=Math.max(panMin,Math.min(panMax,panGoal));pan=Math.max(panMin,Math.min(panMax,pan));}rackGroup.position.x=-pan;}
 fit();
 
 /* camiseta: forma real do contorno, com volume e borda arredondada */
@@ -141,19 +146,39 @@ const items=DATA.map((d,i)=>{
   const mats=[d.f,d.b].map(u=>new THREE.MeshStandardMaterial({map:tex(u),roughness:.95,metalness:0}));mats.push(new THREE.MeshStandardMaterial({color:new THREE.Color(`rgb(${d.c.join(',')})`).convertSRGBToLinear(),roughness:.95}));
   const mesh=new THREE.Mesh(shirtGeo(d.p),mats);mesh.userData.i=i;body.add(mesh);body.position.y=-.2-SH/2;
   pivot.add(body,hanger());scene.add(pivot);
-  const x=(i-(N-1)/2)*GAP;pivot.position.set(x,RY,0);
+  const x=(i-(N-1)/2)*GAP;pivot.position.set(x-pan,RY,0);
   return {d,i,pivot,mesh,mats,x,
-    ry:PROF,ryv:0,sw:0,swv:0,px:x,pxv:0,pz:0,pzv:0,py:RY,pyv:0,ph:Math.random()*6};
+    ry:PROF+(d.side==='back'?Math.PI:0),ryv:0,sw:0,swv:0,px:x-pan,pxv:0,pz:0,pzv:0,py:RY,pyv:0,ph:Math.random()*6};
 });
 const meshes=items.map(it=>it.mesh);
 
 /* interação */
 const ray=new THREE.Raycaster(),mp=new THREE.Vector2(9,9);let tilt=0,spinV=0,hov=-1,sel=-1,ang=0,drag=null,lastX=0,mvx=0;
 const pick=()=>{ray.setFromCamera(mp,cam);const h=ray.intersectObjects(meshes.filter(m=>m.parent.parent.visible));return h.length?h[0].object.userData.i:-1;};
-addEventListener('pointermove',e=>{if(drag&&sel<0&&drag.i>=0&&Math.abs(e.clientX-drag.x)>10){open(drag.i);drag.opened=true;drag.x=e.clientX;drag.y=e.clientY;}mp.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);mvx=e.clientX-lastX;lastX=e.clientX;
-  if(drag&&sel>=0){if(DATA[sel].side)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>3)drag.m=true;const k=Math.PI*2.2/Math.min(innerWidth,900);ang+=dx*k;spinV=dx*k*60;tilt=Math.max(-.45,Math.min(.45,tilt+dy*k*.6));drag.x=e.clientX;drag.y=e.clientY;}});
-addEventListener('pointerdown',e=>{spinV=0;if(e.target.closest('.info'))return;hold=false;if(e.target.closest('a,button'))return;mp.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);drag={x:e.clientX,y:e.clientY,m:false,i:sel<0?pick():-1};if(e.pointerType==='mouse'&&drag.i>=0){open(drag.i);drag.opened=true;}});
-addEventListener('pointerup',()=>{if(drag&&!drag.m&&!drag.opened){const i=pick();if(sel<0&&i>=0)open(i);else if(sel>=0&&i!==sel)close();}drag=null;});addEventListener('pointercancel',()=>drag=null);
+
+const clampPan=n=>Math.max(panMin,Math.min(panMax,n));
+function setPan(n){panGoal=clampPan(n);mp.set(9,9);}
+function updatePointer(e){mp.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);}
+const surface=r.domElement;
+surface.addEventListener('pointermove',e=>{
+ updatePointer(e);mvx=e.clientX-lastX;lastX=e.clientX;
+ if(!drag)return;
+ const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+ if(Math.abs(e.clientX-drag.startX)+Math.abs(e.clientY-drag.startY)>7)drag.m=true;
+ if(sel<0&&drag.m){setPan(drag.startPan-(e.clientX-drag.startX)*worldPerPixel);mp.set(9,9);}
+ else if(sel>=0&&drag.m&&!DATA[sel].side){hold=false;const k=Math.PI*2.2/Math.min(innerWidth,900);ang+=dx*k;spinV=dx*k*60;tilt=Math.max(-.45,Math.min(.45,tilt+dy*k*.6));}
+ drag.x=e.clientX;drag.y=e.clientY;
+});
+surface.addEventListener('pointerdown',e=>{
+ if(e.button!==0&&e.pointerType==='mouse')return;
+ spinV=0;updatePointer(e);
+ drag={x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY,startPan:panGoal,m:false,i:sel<0?pick():-1};
+ try{surface.setPointerCapture(e.pointerId);}catch(_){}
+});
+surface.addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;if(!d.m){updatePointer(e);if(sel<0&&d.i>=0)open(d.i);else if(sel>=0&&pick()!==sel)close();}});
+surface.addEventListener('pointercancel',()=>{drag=null;mp.set(9,9);});
+surface.addEventListener('pointerleave',()=>{if(!drag)mp.set(9,9);});
+surface.addEventListener('wheel',e=>{if(sel>=0)return;if(Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.shiftKey){e.preventDefault();setPan(panGoal+(e.deltaX||e.deltaY)*worldPerPixel);}}, {passive:false});
 const $=s=>document.getElementById(s);
 function open(i){sel=i;const side=DATA[i].side;ang=side==='back'?Math.PI:0;hold=!!side;holdA=ang;size='';$('i-t2').textContent=DATA[i].name;$('i-f').disabled=side==='back';$('i-b').disabled=side==='front';tabs(side==='back');$('i-s').innerHTML=SIZES.map(z=>`<button type="button">${z}</button>`).join('');const d=DATA[i];$('i-n').textContent=String(i+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');$('i-t').textContent=d.name;$('i-d').textContent=d.desc||DESC[i]||'';
   link();$('info').classList.add('on');document.body.classList.add('dim');}
@@ -167,36 +192,42 @@ $('i-b').onclick=()=>{hold=true;holdA=Math.round((ang-Math.PI)/(2*Math.PI))*2*Ma
 function close(){sel=-1;tilt=0;hold=false;$('info').classList.remove('on');document.body.classList.remove('dim');}
 $('i-x').onclick=close;addEventListener('keydown',e=>e.key==='Escape'&&close());
 
-function rackPage(n){
- close(); page=Math.max(0,Math.min(n,Math.ceil(N/perPage)-1)); const start=page*perPage,end=Math.min(N,start+perPage),count=end-start;
- items.forEach(it=>{it.pivot.visible=it.i>=start&&it.i<end;if(it.pivot.visible){it.x=(it.i-start-(count-1)/2)*GAP;it.px=it.x;it.pxv=0;it.py=RY;it.pyv=0;it.pz=0;it.pzv=0;it.ry=PROF+(it.d.side==='back'?Math.PI:0);it.ryv=0;it.pivot.position.set(it.x,RY,0);}});
- $('rackPage').textContent=(start+1)+'–'+end+' de '+N+' peças';$('rackPrev').disabled=page===0;$('rackNext').disabled=end===N;mp.set(9,9);fit();
+
+const rackSlider=$('rackScroll');
+function refreshNav(){
+ const span=panMax-panMin;const value=span>0?(panGoal-panMin)/span:0;
+ if(document.activeElement!==rackSlider)rackSlider.value=Math.round(value*1000);
+ $('rackPage').textContent=N+' peças';$('rackPrev').disabled=panGoal<=panMin+.015;$('rackNext').disabled=panGoal>=panMax-.015;
 }
-$('rackPrev').onclick=()=>rackPage(page-1);$('rackNext').onclick=()=>rackPage(page+1);
-addEventListener('resize',()=>{let next=innerWidth<760?3:5;if(next!==perPage){let first=page*perPage;perPage=next;rackPage(Math.floor(first/perPage));}else fit();});
-rackPage(0);
+function moveRack(dir){if(sel>=0)close();setPan(panGoal+dir*Math.max(GAP,viewHalf*.75));refreshNav();}
+$('rackPrev').onclick=()=>moveRack(-1);$('rackNext').onclick=()=>moveRack(1);
+rackSlider.addEventListener('input',()=>{if(sel>=0)close();setPan(panMin+(panMax-panMin)*Number(rackSlider.value)/1000);});
+addEventListener('keydown',e=>{if(sel<0&&!e.target.closest('input,button,a')&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();moveRack(e.key==='ArrowLeft'?-1:1);}});
+addEventListener('resize',()=>{fit();refreshNav();});
+items.forEach(it=>{it.pivot.position.x=it.x-pan;it.px=it.x-pan;});
+refreshNav();
 /* física simples: molas com leve sobressalto = movimento natural */
 const spring=(it,k,tg,K,C,dt)=>{const a=K*(tg-it[k])-C*it[k+'v'];it[k+'v']+=a*dt;it[k]+=it[k+'v']*dt;};
 const clk=new THREE.Clock();let prevHov=-1;
 const mob=()=>innerWidth<760;
 (function loop(){
   const dt=Math.min(clk.getDelta(),.033),t=clk.elapsedTime;
-  hov=sel<0?pick():-1;document.body.style.cursor=hov>=0?'pointer':(sel>=0?'grab':'default');
+  pan+=(panGoal-pan)*Math.min(1,dt*(drag&&sel<0?24:9));rackGroup.position.x=-pan;refreshNav();hov=sel<0&&!drag?pick():-1;surface.style.cursor=drag?'grabbing':(sel>=0?'grab':hov>=0?'pointer':'grab');
   if(hov>=0&&hov!==prevHov)items[hov].swv+=THREE.MathUtils.clamp(mvx,-30,30)*.02;   // empurrãozinho ao passar
   if(hov>=0&&hov===prevHov)items[hov].swv+=THREE.MathUtils.clamp(mvx,-20,20)*.0025;
   prevHov=hov;mvx*=.6;
   if(sel>=0&&!drag){if(DATA[sel].side){hold=true;holdA=DATA[sel].side==='back'?Math.PI:0;}if(hold){ang+=(holdA-ang)*.1;spinV=0;}else{ang+=spinV*dt;spinV+=(.45-spinV)*Math.min(1,dt*2.2);}const c=((ang%(2*Math.PI))+2*Math.PI)%(2*Math.PI);tabs(c>Math.PI/2&&c<Math.PI*1.5);}
   items.forEach(it=>{
-    if(!it.pivot.visible)return;
+    const inView=Math.abs(it.x-pan)<viewHalf+SW*1.8||it.i===sel;it.pivot.visible=inView;if(!inView){it.px=it.x-pan;it.pxv=0;it.pivot.position.x=it.px;return;}
     const i=it.i,isH=i===hov,isS=i===sel;
     // rotação (perfil -> frente)
     const tr=isS?ang:(isH?0.18:PROF)+(it.d.side==='back'?Math.PI:0);if(isS&&drag){it.ry=tr;it.ryv=0;}else spring(it,'ry',tr,isS?60:55,isS?13:7.5,dt);
     // afasta as vizinhas para dar espaço
-    let tx=it.x;if(hov>=0&&!isH){const s=Math.sign(i-hov),k=Math.abs(i-hov);tx+=s*.35*Math.exp(-(k-1)*.9);}
+    let tx=it.x-pan;if(hov>=0&&!isH){const s=Math.sign(i-hov),k=Math.abs(i-hov);tx+=s*.35*Math.exp(-(k-1)*.9);}
     if(isS)tx=mob()?0:-.9;
     spring(it,'px',tx,40,9,dt);
-    spring(it,'pz',isS?(mob()?cam.position.z-SH*6.4:Math.max(1.3,cam.position.z-SH*3.6)):(isH?.45:(sel>=0?-6:0)),40,10,dt);
-    spring(it,'py',isS?(mob()?RY+SH*.42:RY+.02):RY,40,10,dt);
+    spring(it,'pz',isS?(cam.position.z-(mob()?4.9:4.5)):(isH?.45:(sel>=0?-6:0)),40,10,dt);
+    spring(it,'py',isS?(mob()?RY+SH*.25:RY+.02):RY,40,10,dt);
     // pêndulo (balanço do cabide)
     spring(it,'sw',0,14,1.6,dt);
     const idle=Math.sin(t*.8+it.ph)*.012;
