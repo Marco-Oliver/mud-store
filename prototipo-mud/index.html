@@ -628,6 +628,21 @@ body.mobile-menu-open{overflow:hidden}
  .mud-brand-card:focus-visible{outline:2px solid #ee0b22;outline-offset:-2px}
 }
 @media(hover:none){.mud-brand-card:hover .mud-brand-picture img{transform:none}}
+
+/* Compact mobile campaigns: keep entire artwork visible and reveal the category rail. */
+@media(max-width:760px){
+ .mud-campaign-carousel{--mobile-campaign-height:min(116vw,57svh,470px);--mobile-campaign-controls:38px;height:var(--mobile-campaign-height);min-height:0;aspect-ratio:auto;background:#090909}
+ .mud-campaign-carousel>.hero{height:calc(var(--mobile-campaign-height) - var(--mobile-campaign-controls));min-height:0;aspect-ratio:auto;width:100%;background:#090909}
+ .mud-campaign-carousel>.mud-campaign{inset:0 0 var(--mobile-campaign-controls);height:auto;min-height:0;aspect-ratio:auto;overflow:hidden;background:#090909}
+ .mobile-welcome-art,.mud-campaign-art,.mud-campaign-art picture{position:absolute;inset:0;height:100%;width:100%;overflow:hidden}
+ .mobile-welcome-art picture,.mobile-welcome-art img,.mud-campaign-art picture img,.mud-campaign-art.right picture img{display:block;width:100%;height:100%;max-width:100%;object-fit:contain;object-position:center;background:#090909}
+ .mobile-welcome-note,.mud-demo-offer{bottom:3px;right:5px;left:auto;font-size:8px;line-height:1.2;padding:2px 4px}
+ .mud-carousel-controls{bottom:0;left:50%;width:max-content;max-width:100%;height:var(--mobile-campaign-controls);padding:0 4px;gap:5px;border:0;border-radius:0;background:transparent;backdrop-filter:none}
+ .mud-carousel-controls>button{width:38px;height:38px}
+ .mud-campaign-dots button{height:38px}
+ .category-section{padding-top:12px}
+}
+@media(max-width:760px) and (orientation:landscape){.mud-campaign-carousel{--mobile-campaign-height:min(75svh,360px)}}
 </style>
 </head>
 <body>
