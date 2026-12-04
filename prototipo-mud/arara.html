@@ -95,8 +95,8 @@ canvas{touch-action:pan-y}
 <div class="info" id="info"><button class="cl" id="i-x">Fechar ✕</button><small id="i-n"></small><h2 id="i-t"></h2><div class="rack-price" id="i-price"></div><p id="i-d"></p>
  <div class="tabs"><button id="i-f" class="on">Frente</button><button id="i-b">Costas</button></div>
  <span class="lab">Tamanho</span><div class="sz" id="i-s"></div>
- <a id="i-w" class="go" href="#" target="_blank" rel="noopener">Pedir no WhatsApp</a>
- <div class="foot"><span id="i-t2"></span><a id="i-ig" href="https://www.instagram.com/mud_store__/" target="_blank" rel="noopener">Ver no Instagram ↗</a></div></div>
+ <a id="i-w" class="go" href="#" target="_top">Ver produto na loja →</a>
+ <div class="foot"><span id="i-t2"></span><span>Explore na MÜD</span></div></div>
 <div class="tick"><div id="tk"></div></div>
 <script src="../three.min.js"></script>
 <script src="assets/rack-textures-1.js"></script><script src="assets/rack-textures-2.js"></script><script src="assets/rack-textures-3.js"></script>
@@ -188,8 +188,8 @@ surface.addEventListener('pointermove',e=>{
  updatePointer(e);mvx=e.clientX-lastX;lastX=e.clientX;
  if(!drag)return;
  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
- if(Math.abs(e.clientX-drag.startX)+Math.abs(e.clientY-drag.startY)>7)drag.m=true;
- if(sel<0&&drag.m){setPan(drag.startPan-(e.clientX-drag.startX)*worldPerPixel);mp.set(9,9);}
+ if(sel<0&&!drag.m&&Math.abs(e.clientY-drag.startY)>10&&Math.abs(e.clientY-drag.startY)>Math.abs(e.clientX-drag.startX)*1.25){drag=null;mp.set(9,9);return;}if(Math.abs(e.clientX-drag.startX)+Math.abs(e.clientY-drag.startY)>4)drag.m=true;
+ if(sel<0&&drag.m){setPan(drag.startPan-(e.clientX-drag.startX)*worldPerPixel*(e.pointerType==='touch'?2.65:2.0));mp.set(9,9);}
  else if(sel>=0&&drag.m&&!DATA[sel].side){hold=false;const k=Math.PI*2.2/Math.min(innerWidth,900);ang+=dx*k;spinV=dx*k*60;tilt=Math.max(-.45,Math.min(.45,tilt+dy*k*.6));}
  drag.x=e.clientX;drag.y=e.clientY;
 });
@@ -202,14 +202,14 @@ surface.addEventListener('pointerdown',e=>{
 surface.addEventListener('pointerup',e=>{if(!drag)return;const d=drag;drag=null;if(!d.m){updatePointer(e);if(sel<0&&d.i>=0)open(d.i);else if(sel>=0&&pick()!==sel)close();}});
 surface.addEventListener('pointercancel',()=>{drag=null;mp.set(9,9);});
 surface.addEventListener('pointerleave',()=>{if(!drag)mp.set(9,9);});
-surface.addEventListener('wheel',e=>{if(sel>=0)return;if(Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.shiftKey){e.preventDefault();setPan(panGoal+(e.deltaX||e.deltaY)*worldPerPixel);}}, {passive:false});
+surface.addEventListener('wheel',e=>{if(sel>=0)return;if(Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.shiftKey){e.preventDefault();setPan(panGoal+(e.deltaX||e.deltaY)*worldPerPixel*2);}}, {passive:false});
 const $=s=>document.getElementById(s);
 function open(i){manualActivity();sel=i;const side=DATA[i].side;ang=side==='back'?Math.PI:0;hold=!!side;holdA=ang;size='';$('i-t2').textContent=DATA[i].name;$('i-f').disabled=side==='back';$('i-b').disabled=side==='front';tabs(side==='back');$('i-s').innerHTML=SIZES.map(z=>`<button type="button">${z}</button>`).join('');const d=DATA[i];$('i-n').textContent=String(items.filter(it=>activeIds.has(PRODUCT_IDS[it.i])).findIndex(it=>it.i===i)+1).padStart(2,'0')+' / '+String(activeCount).padStart(2,'0');$('i-t').textContent=d.name;$('i-price').textContent=(RACK_PRICES[i]||149.9).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})+'*';$('i-d').textContent=d.desc||DESC[i]||'';
   link();$('info').classList.add('on');document.body.classList.add('dim');}
 const RACK_PRICES=[149.9,149.9,159.9,179.9,149.9,129.9,129.9,139.9,139.9,149.9,149.9,119.9,119.9,149.9,179.9,179.9,169.9,169.9,169.9,159.9,169.9,169.9,169.9,189.9,189.9,169.9];
 const SIZES=['P','M','G','GG','XG'];let size='',hold=false,holdA=0;
-const WA=(()=>{try{return parent.MUD_WA||''}catch(e){return ''}})();
-function link(){const d=DATA[sel];if(!d)return;const t=`Olá! Vim pelo site da MÜD Store e gostei da camiseta "${d.name}"`+(size?` no tamanho ${size}.`:'.')+' Ainda tem disponível?';$('i-w').href=(WA?`https://wa.me/${WA}?text=`:'https://api.whatsapp.com/send?text=')+encodeURIComponent(t);$('i-w').textContent=size?`Pedir tamanho ${size} no WhatsApp`:'Pedir no WhatsApp';}
+function link(){const d=DATA[sel];if(!d)return;const id=PRODUCT_IDS[sel];$('i-w').href='./index.html#produto/'+id+(size?'?tamanho='+encodeURIComponent(size):'');$('i-w').textContent='Ver produto na loja →';}
+$('i-w').addEventListener('click',e=>{if(sel<0)return;const id=PRODUCT_IDS[sel];if(parent!==window){e.preventDefault();parent.postMessage({type:'mud-rack-product',id,size},location.origin);close();}});
 function tabs(b){$('i-f').classList.toggle('on',!b);$('i-b').classList.toggle('on',!!b);}
 $('i-s').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;size=b.textContent;[...$('i-s').children].forEach(x=>x.classList.toggle('on',x===b));link();});
 $('i-f').onclick=()=>{hold=true;holdA=Math.round(ang/(2*Math.PI))*2*Math.PI;tabs(0);};
@@ -230,7 +230,7 @@ function refreshNav(){
  rackSlider.value=Math.round(value*1000);
  $('rackPage').textContent=activeCount+' peças';$('rackPrev').disabled=panGoal<=panMin+.015;$('rackNext').disabled=panGoal>=panMax-.015;
 }
-function moveRack(dir){manualActivity();if(sel>=0)close();setPan(panGoal+dir*Math.max(GAP,viewHalf*.75));refreshNav();}
+function moveRack(dir){manualActivity();if(sel>=0)close();setPan(panGoal+dir*Math.max(GAP*2,viewHalf*1.1));refreshNav();}
 $('rackPrev').onclick=()=>moveRack(-1);$('rackNext').onclick=()=>moveRack(1);
 rackSlider.addEventListener('input',()=>{manualActivity();if(sel>=0)close();setPan(panMin+(panMax-panMin)*Number(rackSlider.value)/1000);});
 addEventListener('keydown',e=>{if(sel<0&&!e.target.closest('input,button,a')&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();moveRack(e.key==='ArrowLeft'?-1:1);}});
@@ -247,7 +247,7 @@ const mob=()=>innerWidth<760;
 (function loop(){
   const dt=Math.min(clk.getDelta(),.033),t=clk.elapsedTime;
   if(autoEnabled&&rackInView&&!document.hidden&&!drag&&sel<0&&performance.now()-lastManual>=3000&&panMax-panMin>.02){let next=panGoal+autoDirection*.58*dt;if(next>=panMax){next=panMax;autoDirection=-1;}else if(next<=panMin){next=panMin;autoDirection=1;}panGoal=clampPan(next);}
-  pan+=(panGoal-pan)*Math.min(1,dt*(drag&&sel<0?24:9));rackGroup.position.x=-pan;refreshNav();hov=sel<0&&!drag?pick():-1;surface.style.cursor=drag?'grabbing':(sel>=0?'grab':hov>=0?'pointer':'grab');
+  pan+=(panGoal-pan)*Math.min(1,dt*(drag&&sel<0?42:13));rackGroup.position.x=-pan;refreshNav();hov=sel<0&&!drag?pick():-1;surface.style.cursor=drag?'grabbing':(sel>=0?'grab':hov>=0?'pointer':'grab');
   if(hov>=0&&hov!==prevHov)items[hov].swv+=THREE.MathUtils.clamp(mvx,-30,30)*.02;   // empurrãozinho ao passar
   if(hov>=0&&hov===prevHov)items[hov].swv+=THREE.MathUtils.clamp(mvx,-20,20)*.0025;
   prevHov=hov;mvx*=.6;
